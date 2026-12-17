@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HTML 網頁庫</title>
+  <link rel="stylesheet" href="library.css">
+  <script src="manager-config.js" defer></script>
+  <script src="library.js" type="module"></script>
+</head>
+<body>
+  <header class="top"><div class="wrap top-inner">
+    <a class="brand" href="./"><span class="brand-icon" aria-hidden="true">&lt;/&gt;</span>HTML 網頁庫</a>
+    <span id="mode" class="mode" hidden>本機管理</span>
+    <button id="account" type="button" hidden>管理員登入</button>
+  </div></header>
+  <main class="wrap main">
+    <div class="intro">
+      <h1>網頁管理</h1>
+      <p id="intro-text">瀏覽已發布的單檔 HTML 網頁。</p>
+    </div>
+    <section id="upload" class="drop" aria-labelledby="upload-title" hidden>
+      <div class="upload-icon" aria-hidden="true">↑</div>
+      <div class="upload-text"><h2 id="upload-title">新增 HTML 網頁</h2><p>拖放檔案到這裡，或從電腦選取 .html / .htm 檔案。</p></div>
+      <button id="pick" class="primary" type="button">選擇檔案</button>
+      <input id="file" type="file" accept=".html,.htm" hidden>
+      <input id="replacement" type="file" accept=".html,.htm" hidden>
+    </section>
+    <p id="notice" role="status" aria-live="polite" hidden></p>
+    <section class="collection" aria-labelledby="list-title">
+      <div class="section-heading"><h2 id="list-title">網頁清單</h2><span id="count" class="count"></span></div>
+      <ul id="pages" class="pages" aria-label="網頁清單"></ul>
+      <div id="empty" class="empty" hidden>
+        <div class="document-icon" aria-hidden="true">&lt;/&gt;</div>
+        <h3>目前沒有網頁</h3>
+        <p id="empty-text">發布的網頁會顯示在這裡。</p>
+      </div>
+    </section>
+  </main>
+  <dialog id="login" aria-labelledby="login-heading">
+    <form id="login-form">
+      <h2 id="login-heading">管理員登入</h2>
+      <label for="login-email">電郵</label>
+      <input id="login-email" type="email" autocomplete="username" required>
+      <label for="login-password">密碼</label>
+      <input id="login-password" type="password" autocomplete="current-password" required>
+      <p id="login-notice" role="status" hidden></p>
+      <div class="dialog-actions"><button type="button" id="cancel-login">取消</button><button id="sign-in" type="submit" class="primary">登入</button></div>
+    </form>
+  </dialog>
+  <dialog id="editor">
+    <form id="edit-form">
+      <h2>修改網頁名稱</h2>
+      <label for="edit-title">顯示名稱</label>
+      <input id="edit-title" required maxlength="160" autocomplete="off">
+      <div class="dialog-actions"><button type="button" id="cancel-edit">取消</button><button type="submit" class="primary">儲存</button></div>
+    </form>
+  </dialog>
+  <dialog id="confirm-delete">
+    <form id="delete-form">
+      <h2>刪除網頁</h2>
+      <p id="delete-text"></p>
+      <div class="dialog-actions"><button type="button" id="cancel-delete">取消</button><button type="submit" class="danger">刪除網頁</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

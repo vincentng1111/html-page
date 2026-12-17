@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>網頁預覽｜HTML 網頁庫</title>
+  <link rel="stylesheet" href="library.css">
+  <script src="manager-config.js" defer></script>
+  <script src="viewer.js" type="module"></script>
+</head>
+<body class="viewer">
+  <header class="top"><div class="wrap top-inner">
+    <a class="brand" href="./"><span class="brand-icon" aria-hidden="true">&lt;/&gt;</span>HTML 網頁庫</a>
+    <span id="page-title" class="viewer-title"></span>
+  </div></header>
+  <main class="view-main">
+    <p id="view-status" role="status">正在載入網頁…</p>
+    <iframe id="frame" title="網頁預覽" sandbox="allow-scripts" referrerpolicy="no-referrer" hidden></iframe>
+  </main>
+</body>
+</html>
